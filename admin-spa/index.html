@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Portfolio Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-card">
+                <h1>Portfolio Admin</h1>
+                <p>Sign in to manage your portfolio</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="email" id="username" name="email" required>
+                        <label for="username">Email</label>
+
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" name="password" required>
+                        <label for="password">Password</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </form>
+                <div class="login-credentials">
+                    <p><strong>Default Credentials:</strong></p>
+                    <p>Email: admin@devvoyager.com</p>
+                    <p>Password: admin123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Portfolio Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard-home" class="nav-item active" data-section="dashboard">
+                    <span>📊 Dashboard</span>
+                </a>
+                <a href="#profile" class="nav-item" data-section="profile">
+                    <span>👤 Profile</span>
+                </a>
+                <a href="#projects" class="nav-item" data-section="projects">
+                    <span>💼 Projects</span>
+                </a>
+                <a href="#skills" class="nav-item" data-section="skills">
+                    <span>🔧 Skills</span>
+                </a>
+                <a href="#experience" class="nav-item" data-section="experience">
+                    <span>📈 Experience</span>
+                </a>
+                <a href="#comments" class="nav-item" data-section="comments">
+                    <span>💬 Comments</span>
+                </a>
+                <a href="#messages" class="nav-item" data-section="messages">
+                    <span>📨 Messages</span>
+                </a>
+                <a href="#subscribers" class="nav-item" data-section="subscribers">
+                    <span>📋 Subscribers</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="sectionTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <span id="userGreeting">Welcome, Admin</span>
+                    <button id="themeToggle" class="theme-toggle">🌙</button>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-sections">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">💼</div>
+                            <div class="stat-info">
+                                <h3 id="projectsCount">0</h3>
+                                <p>Projects</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔧</div>
+                            <div class="stat-info">
+                                <h3 id="skillsCount">0</h3>
+                                <p>Skills</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-info">
+                                <h3 id="experienceCount">0</h3>
+                                <p>Experiences</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💬</div>
+                            <div class="stat-info">
+                                <h3 id="pendingComments">0</h3>
+                                <p>Pending Comments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📨</div>
+                            <div class="stat-info">
+                                <h3 id="unreadMessages">0</h3>
+                                <p>Unread Messages</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-info">
+                                <h3 id="subscribersCount">0</h3>
+                                <p>Subscribers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h2>Recent Activity</h2>
+                        <div id="recentActivity" class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">🚀</div>
+                                <div class="activity-details">
+                                    <p><strong>System</strong> Admin dashboard initialized</p>
+                                    <div class="activity-time">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Profile Management</h2>
+                        <button id="saveProfile" class="btn btn-primary">Save Changes</button>
+                    </div>
+                    <form id="profileForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="profileName">Name</label>
+                            <input type="text" id="profileName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileHeadline">Headline</label>
+                            <input type="text" id="profileHeadline" name="headline" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="profileBio">Bio</label>
+                            <textarea id="profileBio" name="bio" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileLocation">Location</label>
+                            <input type="text" id="profileLocation" name="location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">Contact Email</label>
+                            <input type="email" id="profileEmail" name="contact_email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profilePhone">Phone</label>
+                            <input type="text" id="profilePhone" name="phone">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="profileSocial">Social Links (JSON)</label>
+                            <textarea id="profileSocial" name="social_links" rows="3">{"github": "https://github.com/devvoyager", "linkedin": "https://linkedin.com/in/devvoyager", "twitter": "https://twitter.com/devvoyager"}</textarea>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Projects Section -->
+                <section id="projects-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Projects Management</h2>
+                        <button id="addProject" class="btn btn-primary">Add Project</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="projectsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Tech Stack</th>
+                                    <th>Featured</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsTableBody">
+                                <!-- Projects will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Add other sections (Skills, Experience, etc.) similarly -->
+                <section id="skills-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Skills Management</h2>
+                        <button id="addSkill" class="btn btn-primary">Add Skill</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="skillsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Proficiency</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="skillsTableBody">
+                                <!-- Skills will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="experience-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Experience Management</h2>
+                        <button id="addExperience" class="btn btn-primary">Add Experience</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="experienceTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Position</th>
+                                    <th>Period</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="experienceTableBody">
+                                <!-- Experience will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ADD/EDIT MODALS -->
+
+<!-- Project Modal -->
+<div id="projectModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 id="projectModalTitle">Add Project</h3>
+    <form id="projectForm">
+      <input type="hidden" id="projectId">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="projectTitle" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="projectDescription" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Tech Stack (comma separated)</label>
+        <input type="text" id="projectTech">
+      </div>
+      <div class="form-group">
+        <label>Featured</label>
+        <select id="projectFeatured">
+          <option value="false">No</option>
+          <option value="true">Yes</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+      <button type="button" class="btn btn-secondary" onclick="AdminApp.closeModal('projectModal')">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<!-- Skill Modal -->
+<div id="skillModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 id="skillModalTitle">Add Skill</h3>
+    <form id="skillForm">
+      <input type="hidden" id="skillId">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="skillName" required>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input type="text" id="skillCategory" required>
+      </div>
+      <div class="form-group">
+        <label>Proficiency (%)</label>
+        <input type="number" id="skillProficiency" min="0" max="100" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+      <button type="button" class="btn btn-secondary" onclick="AdminApp.closeModal('skillModal')">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<!-- Experience Modal -->
+<div id="experienceModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 id="experienceModalTitle">Add Experience</h3>
+    <form id="experienceForm">
+      <input type="hidden" id="experienceId">
+      <div class="form-group">
+        <label>Company</label>
+        <input type="text" id="experienceCompany" required>
+      </div>
+      <div class="form-group">
+        <label>Position</label>
+        <input type="text" id="experiencePosition" required>
+      </div>
+      <div class="form-group">
+        <label>Start Date</label>
+        <input type="date" id="experienceStart" required>
+      </div>
+      <div class="form-group">
+        <label>End Date</label>
+        <input type="date" id="experienceEnd">
+      </div>
+      <button type="submit" class="btn btn-primary">Save</button>
+      <button type="button" class="btn btn-secondary" onclick="AdminApp.closeModal('experienceModal')">Cancel</button>
+    </form>
+  </div>
+</div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
